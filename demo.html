@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grounded or not · ID8NXT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1160px;padding:3vh 4%;background:#f5f6f3;color:#192f30;font:15px/1.45 "Segoe UI",sans-serif}
+header,nav,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin:12px 0 20px}
+small{font:bold 12px monospace;letter-spacing:2px;color:#246e62}
+h1{font:normal clamp(35px,4vw,52px) Georgia;margin:5px 0;letter-spacing:-1.6px}
+a{color:#155c53;text-underline-offset:4px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:15px;background:white;padding:20px;border:1px solid #d7dfdd;border-radius:14px}
+label{font-weight:600}
+textarea{display:block;font-family:inherit;font-size:15px;line-height:1.5;width:100%;resize:vertical;
+height:120px;border:1px solid #b8c6c1;border-radius:7px;background:#fcfdfc;padding:12px;color:inherit;margin-top:7px}
+button{justify-self:end;background:#105c51;color:white;border:none;border-radius:7px;font:bold 15px "Segoe UI",sans-serif;cursor:pointer;padding:10px 26px}
+button:hover{background:#083f37}
+aside,nav{color:#526667;font-size:14px;align-self:center}
+section{margin:24px 0 14px}
+h2{margin:0 auto 0 0;font-size:21px}
+span,strong{padding:5px 9px;border-radius:5px;font-size:13px}
+b{margin-right:3px}
+.SUPPORTED{background:#d9f1e5;color:#106045}
+.UNSUPPORTED{background:#fbeac7;color:#794607}
+.CONTRADICTED{background:#fce0de;color:#992f30}
+.OFF_TOPIC{background:#e6e6f4;color:#494779}
+div.report{overflow:auto;border:1px solid #dae1df;border-radius:12px}
+table{border-collapse:collapse;background:white;width:100%;min-width:760px;font-size:14px;overflow-wrap:anywhere}
+th,td{text-align:left;padding:14px;vertical-align:top}
+th{background:#e7edea;font-size:13px}
+td{border-top:1px solid #e0e6e4}
+td:first-child{width:24%;font-weight:600}
+td:nth-child(3){width:28%}
+strong{font:600 12px monospace;white-space:nowrap;display:inline-block}
+@media(max-width:700px){form{grid-template-columns:1fr}h2{width:100%}button{width:100%}}
+</style>
+<header>
+<div><small>ID8NXT / POLICY CHECKER</small><h1>Grounded or not?</h1></div>
+<nav>Try an example $examples</nav>
+</header>
+<form action="/" method="post">
+<label>Reference policy<textarea name="reference" maxlength="4000">$reference</textarea></label>
+<label>AI answer<textarea name="answer" maxlength="4000">$answer</textarea></label>
+<aside>Runs locally · Up to 4,000 characters per field</aside>
+<button>Check answer &rarr;</button>
+</form>
+<section><h2>Claim review</h2>$summary</section>
+<div class="report">
+<table aria-label="Claim review">
+<thead><tr><th>Claim</th><th>Verdict</th><th>Policy evidence</th><th>Explanation</th></tr></thead>
+<tbody>$rows</tbody>
+</table>
+</div>
+<p>Evidence can show a related passage even when it does not establish the claim.</p>
+</html>
